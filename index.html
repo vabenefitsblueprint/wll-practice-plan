@@ -3,757 +3,424 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WLL 10U All-Stars — Practice Plan</title>
+<title>Winthrop Vikings — Film Room</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Inter:wght@400;500;600&display=swap');
-
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  :root {
-    --navy: #0d1b2a;
-    --royal: #1a4fa0;
-    --gold: #f5a623;
-    --gold-light: #fde68a;
-    --grass: #2d6a2d;
-    --dirt: #c4874a;
-    --chalk: #f0ede6;
-    --white: #ffffff;
-    --gray: #6b7280;
-    --light: #f8f9fc;
-  }
-
-  body {
-    font-family: 'Inter', sans-serif;
-    background: var(--navy);
-    color: var(--white);
-    min-height: 100vh;
-  }
-
-  /* HEADER */
-  header {
-    background: linear-gradient(135deg, var(--navy) 0%, #162d50 100%);
-    border-bottom: 4px solid var(--gold);
-    padding: 28px 24px 24px;
-    text-align: center;
-  }
-  header .league { font-family: 'Oswald', sans-serif; font-size: 13px; letter-spacing: 3px; color: var(--gold); text-transform: uppercase; margin-bottom: 6px; }
-  header h1 { font-family: 'Oswald', sans-serif; font-size: clamp(26px, 6vw, 42px); font-weight: 700; color: var(--white); line-height: 1.1; }
-  header .sub { margin-top: 8px; font-size: 14px; color: #94a3b8; }
-  .diamond-icon { font-size: 28px; margin-bottom: 4px; }
-
-  /* NAV TABS */
-  nav {
-    display: flex;
-    overflow-x: auto;
-    background: #111e30;
-    border-bottom: 1px solid #1e3a5f;
-    gap: 0;
-    scrollbar-width: none;
-  }
-  nav::-webkit-scrollbar { display: none; }
-  nav button {
-    flex-shrink: 0;
-    background: none;
-    border: none;
-    border-bottom: 3px solid transparent;
-    color: #94a3b8;
-    font-family: 'Oswald', sans-serif;
-    font-size: 13px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    padding: 14px 18px;
-    cursor: pointer;
-    transition: all 0.2s;
-    white-space: nowrap;
-  }
-  nav button:hover { color: var(--white); }
-  nav button.active { color: var(--gold); border-bottom-color: var(--gold); }
-
-  /* MAIN */
-  main { max-width: 860px; margin: 0 auto; padding: 24px 16px 48px; }
-
-  .section { display: none; }
-  .section.active { display: block; }
-
-  /* STATION GRID */
-  .station-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin-bottom: 28px; }
-
-  .station-card {
-    background: #111e30;
-    border: 1px solid #1e3a5f;
-    border-top: 4px solid var(--royal);
-    border-radius: 8px;
-    padding: 18px;
-  }
-  .station-card.gold-top { border-top-color: var(--gold); }
-  .station-card.grass-top { border-top-color: var(--grass); }
-  .station-card.dirt-top { border-top-color: var(--dirt); }
-  .station-card.red-top { border-top-color: #dc2626; }
-
-  .station-label {
-    font-family: 'Oswald', sans-serif;
-    font-size: 11px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 4px;
-  }
-  .station-card h3 { font-family: 'Oswald', sans-serif; font-size: 20px; font-weight: 600; color: var(--white); margin-bottom: 6px; }
-  .station-card .location { font-size: 12px; color: #64748b; margin-bottom: 12px; display: flex; align-items: center; gap: 4px; }
-  .station-card p { font-size: 13.5px; color: #94a3b8; line-height: 1.6; }
-
-— CODE BLOCK 2 OF 4: CSS STYLES CONTINUED (DRILL CARDS, CALLOUTS, CUT BOXES, SCHEDULE) —
-  /* DRILL CARD */
-  .drill-card {
-    background: #111e30;
-    border: 1px solid #1e3a5f;
-    border-radius: 10px;
-    margin-bottom: 18px;
-    overflow: hidden;
-  }
-  .drill-header {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 16px 18px;
-    cursor: pointer;
-    user-select: none;
-  }
-  .drill-header:hover { background: #162436; }
-  .drill-num {
-    width: 36px; height: 36px;
-    background: var(--royal);
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-family: 'Oswald', sans-serif;
-    font-size: 16px;
-    font-weight: 700;
-    flex-shrink: 0;
-  }
-  .drill-title-block { flex: 1; }
-  .drill-title { font-family: 'Oswald', sans-serif; font-size: 18px; color: var(--white); }
-  .drill-meta { font-size: 12px; color: #64748b; margin-top: 2px; }
-  .drill-tag {
-    font-size: 11px;
-    font-weight: 600;
-    padding: 3px 9px;
-    border-radius: 20px;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-  }
-  .tag-field { background: #1a3a1a; color: #4ade80; }
-  .tag-cage { background: #2d1f0e; color: #f59e0b; }
-  .tag-mound { background: #1e1a3a; color: #818cf8; }
-  .tag-game { background: #3a1a1a; color: #f87171; }
-
-  .drill-body { padding: 0 18px 18px; display: none; }
-  .drill-body.open { display: block; }
-  .drill-body hr { border: none; border-top: 1px solid #1e3a5f; margin: 14px 0; }
-
-  .drill-section-label {
-    font-family: 'Oswald', sans-serif;
-    font-size: 12px;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 8px;
-  }
-
-  .steps { list-style: none; padding: 0; }
-  .steps li {
-    display: flex;
-    gap: 10px;
-    font-size: 14px;
-    color: #cbd5e1;
-    line-height: 1.6;
-    margin-bottom: 8px;
-  }
-  .steps li::before {
-    content: attr(data-n);
-    width: 22px; height: 22px;
-    background: #1e3a5f;
-    border-radius: 4px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--gold);
-    flex-shrink: 0;
-    margin-top: 1px;
-  }
-  .callout {
-    background: #0f2a0f;
-    border-left: 3px solid #22c55e;
-    border-radius: 0 6px 6px 0;
-    padding: 10px 14px;
-    font-size: 13px;
-    color: #86efac;
-    margin-top: 12px;
-    line-height: 1.5;
-  }
-  .callout.warn {
-    background: #2a1a0a;
-    border-left-color: var(--gold);
-    color: #fde68a;
-  }
-  .callout.blue {
-    background: #0a1a2a;
-    border-left-color: #60a5fa;
-    color: #bfdbfe;
-  }
-
-  /* CUT CHART */
-  .cut-box {
-    background: #0a1520;
-    border: 1px solid #1e3a5f;
-    border-radius: 8px;
-    padding: 16px;
-    margin-bottom: 12px;
-  }
-  .cut-num {
-    font-family: 'Oswald', sans-serif;
-    font-size: 28px;
-    font-weight: 700;
-    color: var(--gold);
-    line-height: 1;
-  }
-  .cut-name { font-size: 13px; color: #94a3b8; margin-bottom: 8px; }
-  .cut-flow {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 4px;
-    font-size: 13px;
-  }
-  .pos-badge {
-    background: var(--royal);
-    color: var(--white);
-    font-family: 'Oswald', sans-serif;
-    font-size: 14px;
-    padding: 4px 10px;
-    border-radius: 4px;
-  }
-  .arrow-txt { color: #64748b; font-size: 13px; padding: 0 2px; }
-
-  /* SCHEDULE */
-  .schedule-row {
-    display: flex;
-    gap: 14px;
-    align-items: flex-start;
-    padding: 14px 0;
-    border-bottom: 1px solid #1e3a5f;
-  }
-  .schedule-row:last-child { border-bottom: none; }
-  .sched-time {
-    font-family: 'Oswald', sans-serif;
-    font-size: 14px;
-    color: var(--gold);
-    width: 70px;
-    flex-shrink: 0;
-    padding-top: 2px;
-  }
-  .sched-content h4 { font-size: 15px; font-weight: 600; color: var(--white); margin-bottom: 4px; }
-  .sched-content p { font-size: 13px; color: #64748b; line-height: 1.5; }
-
-  /* PAGE TITLES */
-  .page-title {
-    font-family: 'Oswald', sans-serif;
-    font-size: 13px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 6px;
-  }
-  .page-h2 {
-    font-family: 'Oswald', sans-serif;
-    font-size: clamp(22px, 5vw, 32px);
-    color: var(--white);
-    margin-bottom: 20px;
-    line-height: 1.2;
-  }
-  .intro-text { font-size: 14px; color: #94a3b8; line-height: 1.7; margin-bottom: 24px; }
-
-  /* GROUP CHIP */
-  .group-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    font-size: 12px;
-    font-weight: 600;
-    padding: 3px 10px;
-    border-radius: 20px;
-    margin-bottom: 10px;
-  }
-  .g1 { background: #1a3a5c; color: #93c5fd; }
-  .g2 { background: #1a3a1a; color: #86efac; }
-  .g3 { background: #3a2a0a; color: #fcd34d; }
-  .g4 { background: #3a1a1a; color: #fca5a5; }
-
-  /* RESPONSIVE */
-  @media (max-width: 500px) {
-    nav button { padding: 12px 13px; font-size: 12px; }
-    .drill-num { width: 30px; height: 30px; font-size: 14px; }
-    .drill-title { font-size: 16px; }
-  }
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --black:#0a0a0a; --panel:#141414; --panel-2:#1c1c1c; --gold:#c9a227; --gold-bright:#e3bd3d;
+  --gold-dim:#8a6f1a; --white:#fff; --gray:#9a9a9a; --border:#2a2a2a; --border-gold:#3d3115;
+}
+body { font-family:'Inter',sans-serif; background:var(--black); color:var(--white); min-height:100vh; }
+header { background:linear-gradient(180deg,#000,#141414); border-bottom:3px solid var(--gold); padding:22px 24px 18px; text-align:center; }
+.logo-row { display:flex; align-items:center; justify-content:center; gap:16px; margin-bottom:6px; }
+.logo-slot { width:54px; height:54px; border:2px solid var(--gold); border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Oswald',sans-serif; font-size:30px; font-weight:700; color:var(--gold); background:#000; overflow:hidden; }
+.logo-slot img { width:100%; height:100%; object-fit:cover; }
+header h1 { font-family:'Oswald',sans-serif; font-size:clamp(24px,5vw,40px); font-weight:700; letter-spacing:1px; line-height:1; }
+header h1 .gold { color:var(--gold); }
+header .sub { margin-top:6px; font-size:12px; color:var(--gray); letter-spacing:2px; text-transform:uppercase; }
+nav#mainNav { background:#000; border-bottom:2px solid var(--border-gold); display:flex; flex-wrap:wrap; position:relative; z-index:50; }
+.nav-item { position:relative; }
+.nav-btn { background:none; border:none; border-bottom:3px solid transparent; color:var(--gray); font-family:'Oswald',sans-serif; font-size:13px; letter-spacing:1.5px; text-transform:uppercase; padding:15px 22px; cursor:pointer; transition:all .2s; white-space:nowrap; display:flex; align-items:center; gap:7px; }
+.nav-btn:hover, .nav-btn.active { color:var(--gold); border-bottom-color:var(--gold); }
+.nav-btn .arrow { font-size:9px; }
+.nav-item.open .nav-btn { color:var(--gold); }
+.dropdown { display:none; position:absolute; top:100%; left:0; background:#0d0d0d; border:1px solid var(--border-gold); border-top:2px solid var(--gold); min-width:240px; max-height:70vh; overflow-y:auto; z-index:100; box-shadow:0 10px 30px rgba(0,0,0,.8); }
+.nav-item.open > .dropdown { display:block; }
+.dropdown-link { display:block; padding:12px 18px; color:#cfcfcf; font-size:13.5px; cursor:pointer; border-bottom:1px solid #1a1a1a; transition:all .15s; user-select:none; }
+.dropdown-link:hover { background:#1a1a1a; color:var(--gold); padding-left:24px; }
+.dropdown-link .pos { font-size:11px; color:var(--gold-dim); margin-left:6px; }
+main { max-width:920px; margin:0 auto; padding:28px 16px 64px; }
+.page { display:none; }
+.page.active { display:block; animation:fade .3s ease; }
+@keyframes fade { from {opacity:0; transform:translateY(8px);} to {opacity:1; transform:none;} }
+.eyebrow { font-family:'Oswald',sans-serif; font-size:12px; letter-spacing:3px; text-transform:uppercase; color:var(--gold); margin-bottom:6px; }
+.page-title { font-family:'Oswald',sans-serif; font-size:clamp(22px,5vw,34px); margin-bottom:8px; line-height:1.1; }
+.page-title .gold { color:var(--gold); }
+.page-intro { font-size:14px; color:var(--gray); line-height:1.7; margin-bottom:26px; max-width:680px; }
+.hero { background:linear-gradient(135deg,#000,#1a1508); border:1px solid var(--border-gold); border-radius:12px; padding:40px 28px; text-align:center; margin-bottom:28px; }
+.hero h2 { font-family:'Oswald',sans-serif; font-size:clamp(26px,6vw,44px); line-height:1.05; margin-bottom:12px; }
+.hero h2 .gold { color:var(--gold); }
+.hero p { font-size:14px; color:var(--gray); max-width:560px; margin:0 auto; line-height:1.7; }
+.home-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:16px; }
+.home-card { background:var(--panel); border:1px solid var(--border); border-left:4px solid var(--gold); border-radius:8px; padding:22px; cursor:pointer; transition:all .2s; }
+.home-card:hover { background:var(--panel-2); transform:translateX(3px); border-left-color:var(--gold-bright); }
+.home-card .ic { font-size:26px; margin-bottom:10px; }
+.home-card h3 { font-family:'Oswald',sans-serif; font-size:19px; color:var(--gold); margin-bottom:6px; letter-spacing:.5px; }
+.home-card p { font-size:13px; color:var(--gray); line-height:1.5; }
+.player-banner { background:linear-gradient(135deg,#1a1508,#000); border:1px solid var(--border-gold); border-radius:10px; padding:22px 24px; margin-bottom:24px; display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
+.player-jersey { width:60px; height:60px; flex-shrink:0; background:#000; border:2px solid var(--gold); border-radius:8px; display:flex; align-items:center; justify-content:center; font-family:'Oswald',sans-serif; font-size:24px; font-weight:700; color:var(--gold); }
+.player-banner .info h2 { font-family:'Oswald',sans-serif; font-size:26px; letter-spacing:.5px; }
+.player-banner .info .positions { margin-top:6px; display:flex; gap:6px; flex-wrap:wrap; }
+.pos-chip { font-size:11px; font-weight:600; padding:3px 11px; border-radius:14px; background:#2a2208; color:var(--gold); border:1px solid var(--border-gold); letter-spacing:.5px; }
+.model-block { margin-bottom:28px; }
+.model-head { display:flex; align-items:center; gap:10px; margin-bottom:6px; padding-bottom:8px; border-bottom:1px solid var(--border-gold); }
+.model-head .badge { font-family:'Oswald',sans-serif; font-size:11px; letter-spacing:1px; text-transform:uppercase; background:var(--gold); color:#000; padding:3px 10px; border-radius:4px; font-weight:600; }
+.model-head h3 { font-family:'Oswald',sans-serif; font-size:21px; color:var(--gold); letter-spacing:.5px; }
+.model-focus { font-size:13px; color:var(--gray); font-style:italic; margin-bottom:14px; line-height:1.6; }
+.video-card { background:var(--panel); border:1px solid var(--border); border-radius:10px; overflow:hidden; margin-bottom:16px; }
+.video-embed { position:relative; width:100%; padding-bottom:56.25%; height:0; background:#000; }
+.video-embed iframe { position:absolute; top:0; left:0; width:100%; height:100%; border:0; }
+.video-meta { padding:14px 16px; }
+.video-title { font-family:'Oswald',sans-serif; font-size:15px; margin-bottom:8px; letter-spacing:.3px; }
+.watch-for { background:#1a1508; border-left:3px solid var(--gold); border-radius:0 6px 6px 0; padding:9px 13px; font-size:12.5px; color:#ddd0a8; line-height:1.55; margin-top:6px; }
+.watch-for strong { color:var(--gold); }
+.team-cat { margin-bottom:28px; }
+.team-cat h3 { font-family:'Oswald',sans-serif; font-size:18px; color:var(--gold); letter-spacing:1px; text-transform:uppercase; margin-bottom:12px; padding-bottom:6px; border-bottom:1px solid var(--border-gold); }
+.team-link { display:block; background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:14px 16px; margin-bottom:10px; text-decoration:none; transition:all .18s; }
+.team-link:hover { background:var(--panel-2); border-color:var(--border-gold); }
+.team-link .tl-title { font-family:'Oswald',sans-serif; font-size:15px; color:var(--white); margin-bottom:3px; }
+.team-link .tl-title .arrow { color:var(--gold); font-size:13px; }
+.team-link .tl-desc { font-size:12.5px; color:var(--gray); line-height:1.5; }
+.iq-tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:22px; }
+.iq-tab { background:var(--panel); border:1px solid var(--border); color:var(--gray); font-family:'Oswald',sans-serif; font-size:12px; letter-spacing:1px; text-transform:uppercase; padding:9px 16px; border-radius:20px; cursor:pointer; transition:all .18s; }
+.iq-tab:hover { border-color:var(--gold); color:var(--white); }
+.iq-tab.active { background:var(--gold); color:#000; border-color:var(--gold); font-weight:600; }
+.iq-section { display:none; }
+.iq-section.active { display:block; }
+.iq-card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:22px; margin-bottom:16px; }
+.iq-card h3 { font-family:'Oswald',sans-serif; font-size:20px; color:var(--gold); margin-bottom:4px; letter-spacing:.5px; }
+.iq-card .iq-sub { font-size:12px; color:var(--gray); text-transform:uppercase; letter-spacing:1px; margin-bottom:14px; }
+.iq-list { list-style:none; padding:0; }
+.iq-list li { display:flex; gap:11px; font-size:13.5px; color:#d4d4d4; line-height:1.6; margin-bottom:10px; }
+.iq-list li::before { content:"▸"; color:var(--gold); font-size:14px; flex-shrink:0; }
+.iq-list li strong { color:var(--white); }
+.iq-tip { background:#1a1508; border-left:3px solid var(--gold); border-radius:0 6px 6px 0; padding:11px 14px; font-size:13px; color:#ddd0a8; line-height:1.6; margin-top:14px; }
+.iq-tip strong { color:var(--gold); }
+@media (max-width:500px){ .nav-btn { padding:13px 15px; font-size:12px; } }
 </style>
 </head>
 <body>
-
 <header>
-  <div class="diamond-icon">&#9918;</div>
-  <div class="league">Winthrop Little League - 10U All-Stars</div>
-  <h1>Practice Plan &amp; Drills</h1>
-  <div class="sub">3-4 Coaches - Multiple Stations - Summer 2026</div>
+  <div class="logo-row">
+    <!-- LOGO SLOT: shows logo.png if uploaded, falls back to "V" if the image is missing -->
+    <div class="logo-slot"><img src="logo.png" alt="V" onerror="this.style.display='none'; this.parentNode.textContent='V';"></div>
+    <div>
+      <h1>WINTHROP <span class="gold">VIKINGS</span></h1>
+      <div class="sub">10U All-Stars · Film Room</div>
+    </div>
+  </div>
 </header>
-
-<nav id="nav">
-  <button class="active" onclick="show('schedule',this)">Schedule</button>
-  <button onclick="show('groundballs',this)">Ground Balls</button>
-  <button onclick="show('batting',this)">Batting</button>
-  <button onclick="show('throwscoop',this)">Scoop &amp; Throw</button>
-  <button onclick="show('cuts',this)">Cuts</button>
-  <button onclick="show('games',this)">Games</button>
+<nav id="mainNav">
+  <div class="nav-item"><button class="nav-btn active" onclick="showPage('home'); closeAll();">🏠 Home</button></div>
+  <div class="nav-item" id="nav-players"><button class="nav-btn" onclick="toggleNav('nav-players')">🎬 Player Film Room <span class="arrow">▾</span></button><div class="dropdown" id="playerDropdown"></div></div>
+  <div class="nav-item"><button class="nav-btn" onclick="showPage('team'); closeAll();">📺 Team Film Room</button></div>
+  <div class="nav-item"><button class="nav-btn" onclick="showPage('iq'); closeAll();">🧠 Baseball IQ</button></div>
 </nav>
-
 <main>
-
-<!-- SCHEDULE SECTION -->
-<div id="schedule" class="section active">
-  <div class="page-title">Station Rotation</div>
-  <h2 class="page-h2">2-Hour Practice Blueprint</h2>
-  <p class="intro-text">Split into 3-4 groups. Each station is ~20 min, then rotate. Run batting cages simultaneously so no one waits. Coaches anchor their station all practice.</p>
-
-  <div class="station-grid">
-    <div class="station-card gold-top">
-      <div class="station-label">Station A</div>
-      <h3>Ground Balls</h3>
-      <div class="location">Field - Infield dirt</div>
-      <p>Hot grounders, proper footwork, ready position. Coach hits with a fungo or machine.</p>
+  <div id="page-home" class="page active">
+    <div class="hero">
+      <h2>WELCOME TO THE <span class="gold">VIKINGS FILM ROOM</span></h2>
+      <p>Every player has their own film room with 6 videos picked for their positions. Study your MLB guy, watch what to look for, and bring it to the field. Let's work.</p>
     </div>
-    <div class="station-card grass-top">
-      <div class="station-label">Station B</div>
-      <h3>Scoop &amp; Crow Hop</h3>
-      <div class="location">Field - Outfield grass</div>
-      <p>Pick up rollers, two-shuffle crow hop, throw to a target. Accuracy focus.</p>
-    </div>
-    <div class="station-card" style="border-top-color:#818cf8">
-      <div class="station-label">Station C</div>
-      <h3>Batting Cage #1</h3>
-      <div class="location">Cage - Pitching machine</div>
-      <p>Head-down discipline, track the ball through contact. Tee work between machine rounds.</p>
-    </div>
-    <div class="station-card dirt-top">
-      <div class="station-label">Station D</div>
-      <h3>Batting Cage #2</h3>
-      <div class="location">Cage - Coach pitch or tee</div>
-      <p>Soft toss, focus on chin-to-shoulder, eyes on contact point.</p>
-    </div>
-    <div class="station-card red-top">
-      <div class="station-label">Full Group</div>
-      <h3>Cuts Walkthrough</h3>
-      <div class="location">Field - All together</div>
-      <p>10 min before rotation games. Walk through Cut 1 &amp; 2 as a group.</p>
+    <div class="home-grid">
+      <div class="home-card" onclick="toggleNav('nav-players')"><div class="ic">🎬</div><h3>Player Film Room</h3><p>Find your name, get your 6 personalized videos with exactly what to watch for.</p></div>
+      <div class="home-card" onclick="showPage('team'); closeAll();"><div class="ic">📺</div><h3>Team Film Room</h3><p>Every video in one place, organized by skill — hitting, fielding, pitching, and more.</p></div>
+      <div class="home-card" onclick="showPage('iq'); closeAll();"><div class="ic">🧠</div><h3>Baseball IQ</h3><p>The little details that separate good from great — especially at the plate.</p></div>
     </div>
   </div>
-
-  <div style="background:#111e30; border:1px solid #1e3a5f; border-radius:10px; padding:18px;">
-    <div class="page-title">Sample 2-Hour Block</div>
-    <div class="schedule-row"><div class="sched-time">0:00</div><div class="sched-content"><h4>Warm-Up + Dynamic Stretching</h4><p>Full group together. Light jog, arm circles, lunges. 10 min.</p></div></div>
-    <div class="schedule-row"><div class="sched-time">0:10</div><div class="sched-content"><h4>Cuts Walkthrough (everyone)</h4><p>Coach walks Cut 1 &amp; 2 on the field. No reps yet. 10 min.</p></div></div>
-    <div class="schedule-row"><div class="sched-time">0:20</div><div class="sched-content"><h4>Station Rotation #1</h4><p>Groups A/B/C/D at their stations. 20 min.</p></div></div>
-    <div class="schedule-row"><div class="sched-time">0:40</div><div class="sched-content"><h4>Station Rotation #2</h4><p>Rotate. 20 min.</p></div></div>
-    <div class="schedule-row"><div class="sched-time">1:00</div><div class="sched-content"><h4>Water Break</h4><p>5 min. Check in with coaches.</p></div></div>
-    <div class="schedule-row"><div class="sched-time">1:05</div><div class="sched-content"><h4>Station Rotation #3</h4><p>Remaining groups cycle through. 20 min.</p></div></div>
-    <div class="schedule-row"><div class="sched-time">1:25</div><div class="sched-content"><h4>Game - "500" or Relay Race</h4><p>Full group, fun competition using today's skills. 20 min.</p></div></div>
-    <div class="schedule-row"><div class="sched-time">1:45</div><div class="sched-content"><h4>Team Huddle</h4><p>One thing each coach loved. One focus for next practice. Cheer.</p></div></div>
+  <div id="playerPages"></div>
+  <div id="page-team" class="page">
+    <div class="eyebrow">All Videos · By Skill</div>
+    <h2 class="page-title">Team <span class="gold">Film Room</span></h2>
+    <p class="page-intro">Every clip we're studying, sorted by skill. Tap any video to watch on YouTube. Each one has a note on what to look for.</p>
+    <div id="teamList"></div>
   </div>
-</div>
-
-— CODE BLOCK 3 OF 4: GROUND BALLS AND BATTING HTML SECTIONS —
-<!-- GROUND BALLS SECTION -->
-<div id="groundballs" class="section">
-  <div class="page-title">Station A - Field</div>
-  <h2 class="page-h2">Stopping Hot Ground Balls</h2>
-  <p class="intro-text">At 10U All-Star level, infielders need to handle balls coming in hard. These drills build the ready position, the attack mindset, and the short quick steps to get in front.</p>
-
-  <div class="drill-card">
-    <div class="drill-header" onclick="toggle(this)">
-      <div class="drill-num">1</div>
-      <div class="drill-title-block">
-        <div class="drill-title">The Ready Position Lock-In</div>
-        <div class="drill-meta">5 min - No ball needed first - Sets up everything else</div>
-      </div>
-      <span class="drill-tag tag-field">Field</span>
-    </div>
-    <div class="drill-body">
-      <div class="drill-section-label">Teaching Points</div>
-      <ul class="steps">
-        <li data-n="1">Feet wider than shoulders - like you're about to jump sideways</li>
-        <li data-n="2">Knees bent, butt down - "Sit in a chair you can't see"</li>
-        <li data-n="3">Weight on the balls of feet, not heels - heels up slightly</li>
-        <li data-n="4">Glove near the dirt, fingers pointing down - "Make a basket"</li>
-        <li data-n="5">Eyes up, watching the bat / pitcher</li>
-      </ul>
-      <div class="drill-section-label">The Drill</div>
-      <ul class="steps">
-        <li data-n="1">Line players up. Coach calls "SET" - everyone gets in position.</li>
-        <li data-n="2">Coach walks by and gives a light shoulder push. If they fall, they're not low enough.</li>
-        <li data-n="3">Add: coach points left/right, players do one explosive shuffle step in that direction.</li>
-      </ul>
-      <div class="callout">Key phrase: "Glove to the ground, not the ground to the glove."</div>
-    </div>
+  <div id="page-iq" class="page">
+    <div class="eyebrow">The Details</div>
+    <h2 class="page-title">Baseball <span class="gold">IQ</span></h2>
+    <p class="page-intro">The small things great players do that nobody notices. Read your position. Hitting applies to everyone — study it hard.</p>
+    <div class="iq-tabs" id="iqTabs"></div>
+    <div id="iqContent"></div>
   </div>
-
-  <div class="drill-card">
-    <div class="drill-header" onclick="toggle(this)">
-      <div class="drill-num">2</div>
-      <div class="drill-title-block">
-        <div class="drill-title">Attack the Ball (No Fear Drill)</div>
-        <div class="drill-meta">10 min - Coach rolls hard by hand first, then fungo</div>
-      </div>
-      <span class="drill-tag tag-field">Field</span>
-    </div>
-    <div class="drill-body">
-      <div class="drill-section-label">Setup</div>
-      <ul class="steps">
-        <li data-n="1">Player starts in ready position 20-25 ft from coach</li>
-        <li data-n="2">Coach rolls a hard grounder directly at them, then left, then right</li>
-        <li data-n="3">Player must take 2-3 aggressive steps INTO the ball before fielding - no backing up</li>
-      </ul>
-      <div class="drill-section-label">Progression</div>
-      <ul class="steps">
-        <li data-n="1">Round 1: Coach rolls by hand - moderate speed</li>
-        <li data-n="2">Round 2: Coach rolls hard or uses a fungo - game speed</li>
-        <li data-n="3">Round 3: Coach doesn't say where - random direction, player must react</li>
-      </ul>
-      <div class="callout warn">Teach them to get their body in front of hot ones. "If it hits your chest, that's a win."</div>
-    </div>
-  </div>
-
-  <div class="drill-card">
-    <div class="drill-header" onclick="toggle(this)">
-      <div class="drill-num">3</div>
-      <div class="drill-title-block">
-        <div class="drill-title">Short Hop Hands</div>
-        <div class="drill-meta">8 min - 2 players + 1 coach - Glove control</div>
-      </div>
-      <span class="drill-tag tag-field">Field</span>
-    </div>
-    <div class="drill-body">
-      <div class="drill-section-label">Setup</div>
-      <ul class="steps">
-        <li data-n="1">Two players face each other, 10-12 feet apart</li>
-        <li data-n="2">One player bounces the ball hard into the dirt halfway between them</li>
-        <li data-n="3">Fielder must catch the short hop with glove low, fingers down</li>
-        <li data-n="4">Switch after 8-10 reps</li>
-      </ul>
-      <div class="callout">Tell them: "The short hop is your friend if your glove is already down."</div>
-    </div>
-  </div>
-</div>
-
-<!-- BATTING SECTION -->
-<div id="batting" class="section">
-  <div class="page-title">Station C &amp; D - Batting Cages</div>
-  <h2 class="page-h2">Keeping Your Head Down</h2>
-  <p class="intro-text">The most common 10U problem: pulling the head out early. These drills build the habit of keeping eyes locked through contact.</p>
-
-  <div class="drill-card">
-    <div class="drill-header" onclick="toggle(this)">
-      <div class="drill-num">1</div>
-      <div class="drill-title-block">
-        <div class="drill-title">Chin-to-Shoulder Cue</div>
-        <div class="drill-meta">Use every single rep - Tee or soft toss</div>
-      </div>
-      <span class="drill-tag tag-cage">Cage</span>
-    </div>
-    <div class="drill-body">
-      <div class="drill-section-label">The Cue</div>
-      <ul class="steps">
-        <li data-n="1">Coach stands beside batter and watches the chin during the swing</li>
-        <li data-n="2">If chin swings away early, call "HEAD!" - they stop and reset</li>
-        <li data-n="3">After contact, freeze the follow-through - can they point to where the ball was?</li>
-      </ul>
-      <div class="callout">Cue to use: "Freeze. Point to where the ball was." If they can't, their head moved.</div>
-    </div>
-  </div>
-
-  <div class="drill-card">
-    <div class="drill-header" onclick="toggle(this)">
-      <div class="drill-num">2</div>
-      <div class="drill-title-block">
-        <div class="drill-title">Dot on the Ball (Tee Drill)</div>
-        <div class="drill-meta">10 min - Tee - Marker needed</div>
-      </div>
-      <span class="drill-tag tag-cage">Cage</span>
-    </div>
-    <div class="drill-body">
-      <div class="drill-section-label">Setup</div>
-      <ul class="steps">
-        <li data-n="1">Draw a number (1-4) on the baseball with a marker</li>
-        <li data-n="2">Place ball on tee with the number facing the batter</li>
-        <li data-n="3">Batter must call out the number right after contact</li>
-        <li data-n="4">If they can't - their eyes left the ball early</li>
-      </ul>
-      <div class="callout">Best tee drill for head discipline. Kids compete to see the number.</div>
-    </div>
-  </div>
-
-  <div class="drill-card">
-    <div class="drill-header" onclick="toggle(this)">
-      <div class="drill-num">3</div>
-      <div class="drill-title-block">
-        <div class="drill-title">Pitching Machine - "Call the Ball"</div>
-        <div class="drill-meta">Machine cage - Full reps</div>
-      </div>
-      <span class="drill-tag tag-cage">Cage</span>
-    </div>
-    <div class="drill-body">
-      <div class="drill-section-label">Setup</div>
-      <ul class="steps">
-        <li data-n="1">Set machine to normal speed</li>
-        <li data-n="2">Before swinging, batter must say "ball" the moment it leaves the machine</li>
-        <li data-n="3">Forces eyes to pick up the ball immediately - builds the tracking habit</li>
-        <li data-n="4">Progression: mix in some takes to keep them from guessing</li>
-      </ul>
-      <div class="callout blue">Optional: use video on a phone - kids respond to seeing themselves.</div>
-    </div>
-  </div>
-
-  <div class="drill-card">
-    <div class="drill-header" onclick="toggle(this)">
-      <div class="drill-num">4</div>
-      <div class="drill-title-block">
-        <div class="drill-title">Soft Toss - Eyes Closed Finish</div>
-        <div class="drill-meta">5 min - Partner toss - Focus drill</div>
-      </div>
-      <span class="drill-tag tag-cage">Cage</span>
-    </div>
-    <div class="drill-body">
-      <ul class="steps">
-        <li data-n="1">Coach does soft toss from the side</li>
-        <li data-n="2">Batter swings, and at contact closes their eyes and holds the follow-through</li>
-        <li data-n="3">Ask: "Where did you feel contact - end of bat, middle, handle?"</li>
-      </ul>
-      <div class="callout">Kids who watch where the ball goes are guessing. Kids who feel contact are learning.</div>
-    </div>
-  </div>
-</div>
-
-— CODE BLOCK 4 OF 4: SCOOP & THROW, CUTS, GAMES, AND CLOSING JAVASCRIPT —
-<!-- SCOOP AND CROW HOP SECTION -->
-<div id="throwscoop" class="section">
-  <div class="page-title">Station B - Outfield Grass</div>
-  <h2 class="page-h2">Scoop, Crow Hop &amp; Throw</h2>
-  <p class="intro-text">The crow hop is two quick shuffles to load the body before throwing. Teach it as a habit. It triples throw accuracy and arm health.</p>
-
-  <div class="drill-card">
-    <div class="drill-header" onclick="toggle(this)">
-      <div class="drill-num">1</div>
-      <div class="drill-title-block">
-        <div class="drill-title">Stationary Crow Hop (No Ball)</div>
-        <div class="drill-meta">5 min - Footwork only first</div>
-      </div>
-      <span class="drill-tag tag-field">Field</span>
-    </div>
-    <div class="drill-body">
-      <div class="drill-section-label">Teaching the Footwork</div>
-      <ul class="steps">
-        <li data-n="1">Shuffle 1 (Power Step): Right foot hops toward target, landing on ball of foot</li>
-        <li data-n="2">Shuffle 2 (Throwing Step): Left foot steps forward, hip opens toward target</li>
-        <li data-n="3">Body is now loaded - arm comes forward naturally</li>
-        <li data-n="4">Practice without a ball 10 times: "hop - step - throw" rhythm</li>
-      </ul>
-      <div class="callout">Say it with them: "HOP - STEP - THROW." Three beats. Like a song.</div>
-    </div>
-  </div>
-
-  <div class="drill-card">
-    <div class="drill-header" onclick="toggle(this)">
-      <div class="drill-num">2</div>
-      <div class="drill-title-block">
-        <div class="drill-title">Roll, Scoop &amp; Crow Hop</div>
-        <div class="drill-meta">10 min - Coach rolls, player fields + throws</div>
-      </div>
-      <span class="drill-tag tag-field">Field</span>
-    </div>
-    <div class="drill-body">
-      <div class="drill-section-label">Setup</div>
-      <ul class="steps">
-        <li data-n="1">Coach rolls a ball out 15-20 feet in front of player</li>
-        <li data-n="2">Player charges the ball, gets glove under it (don't stab - scoop)</li>
-        <li data-n="3">Immediately goes into crow hop: HOP - STEP - THROW</li>
-        <li data-n="4">Target is a cone, bucket, or another player at ~40 ft</li>
-      </ul>
-      <div class="callout warn">Make accuracy the priority over velocity. Wild throws are the enemy.</div>
-    </div>
-  </div>
-
-  <div class="drill-card">
-    <div class="drill-header" onclick="toggle(this)">
-      <div class="drill-num">3</div>
-      <div class="drill-title-block">
-        <div class="drill-title">Moving Ball - Angle Approach</div>
-        <div class="drill-meta">8 min - Outfield angles</div>
-      </div>
-      <span class="drill-tag tag-field">Field</span>
-    </div>
-    <div class="drill-body">
-      <ul class="steps">
-        <li data-n="1">Coach rolls or hits a ball to the left or right at an angle</li>
-        <li data-n="2">Player must approach from the throwing-arm side whenever possible</li>
-        <li data-n="3">Same crow hop into the throw - emphasize getting the body behind the ball</li>
-      </ul>
-      <div class="callout blue">For SS/3B kids: the same crow hop applies on infield charges too. It just happens faster.</div>
-    </div>
-  </div>
-</div>
-
-<!-- CUTS SECTION -->
-<div id="cuts" class="section">
-  <div class="page-title">Full Group - Before Rotation Games</div>
-  <h2 class="page-h2">Cutoff Plays - Keep It Simple</h2>
-  <p class="intro-text">At 10U, start with Cut 1 and Cut 2 only. Master those first. Use two words every time: "RELAY!" to take the cut, "THROUGH!" to let it go.</p>
-
-  <div class="callout warn">Coach note: Some kids will get this in week 1. Some won't get it all season. That's normal. Teach OF kids to always hit the cutoff man - that alone wins games.</div>
-
-  <div class="cut-box">
-    <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px;">
-      <div class="cut-num">CUT 1</div>
-      <div><div style="font-size:16px;font-weight:600;color:#fff;">Single to Outfield</div><div class="cut-name">Runner on base, throw going to 2B or 3B</div></div>
-    </div>
-    <div class="cut-flow">
-      <span class="pos-badge">OF</span>
-      <span class="arrow-txt">throw to</span>
-      <span class="pos-badge">SS or 2B</span>
-      <span class="arrow-txt">(cutoff) to</span>
-      <span class="pos-badge">2B or 3B</span>
-    </div>
-    <div class="callout">Tell kids: "Cutoff, hold your hands up so the outfielder can see you."</div>
-  </div>
-
-  <div class="cut-box">
-    <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px;">
-      <div class="cut-num">CUT 2</div>
-      <div><div style="font-size:16px;font-weight:600;color:#fff;">Extra-Base Hit / Ball to the Gap</div><div class="cut-name">Long throw, 2 cutoff men in a line</div></div>
-    </div>
-    <div class="cut-flow">
-      <span class="pos-badge">OF</span>
-      <span class="arrow-txt">to</span>
-      <span class="pos-badge">SS</span>
-      <span class="arrow-txt">to</span>
-      <span class="pos-badge">3B or Home</span>
-    </div>
-    <div class="callout">Simple teaching: "If the ball goes to the fence, SS go get the relay. 3B cut inside."</div>
-  </div>
-
-  <div class="cut-box">
-    <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px;">
-      <div class="cut-num">CUT 3</div>
-      <div><div style="font-size:16px;font-weight:600;color:#fff;">Runner Trying to Score</div></div>
-    </div>
-    <p style="font-size:13px;color:#94a3b8;margin-top:8px;">Cut man listens: "RELAY!" means let it go through, "CUT!" means catch and redirect to 3B/2B.</p>
-    <div class="callout warn">This one needs reps. Don't stress it in week 1. Focus on Cuts 1 and 2 first.</div>
-  </div>
-
-  <div class="cut-box">
-    <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px;">
-      <div class="cut-num">CUT 4</div>
-      <div><div style="font-size:16px;font-weight:600;color:#fff;">Double Cut - Long Ball, Far Runner</div><div class="cut-name">Advanced: save for later in the season</div></div>
-    </div>
-    <div class="callout blue">Teach this separately once cuts 1-3 are automatic. Even at 12U it's a work in progress.</div>
-  </div>
-</div>
-
-<!-- GAMES SECTION -->
-<div id="games" class="section">
-  <div class="page-title">Full Group - End of Practice</div>
-  <h2 class="page-h2">Fun Skill Games</h2>
-  <p class="intro-text">End every practice with a competitive game. Kids remember practice more when it ends on energy.</p>
-
-  <div class="drill-card">
-    <div class="drill-header" onclick="toggle(this)">
-      <div class="drill-num">1</div>
-      <div class="drill-title-block">
-        <div class="drill-title">500</div>
-        <div class="drill-meta">All-time classic - Outfield - 10-15 min</div>
-      </div>
-      <span class="drill-tag tag-game">Game</span>
-    </div>
-    <div class="drill-body">
-      <p>One kid or coach at bat. Fly balls = 100 pts, one-hopper = 75 pts, grounder = 50 pts. First to 500 becomes the hitter.</p>
-      <div class="callout">Great for outfielders and infielders together. Works read-and-react instinct.</div>
-    </div>
-  </div>
-
-  <div class="drill-card">
-    <div class="drill-header" onclick="toggle(this)">
-      <div class="drill-num">2</div>
-      <div class="drill-title-block">
-        <div class="drill-title">Relay Race</div>
-        <div class="drill-meta">Teams - Whole field - 10 min</div>
-      </div>
-      <span class="drill-tag tag-game">Game</span>
-    </div>
-    <div class="drill-body">
-      <ul class="steps">
-        <li data-n="1">Split into 2 teams. Each lines up at home plate.</li>
-        <li data-n="2">Ball starts at home, thrown to 2B, then CF, then LF.</li>
-        <li data-n="3">Then relay it all the way back home.</li>
-        <li data-n="4">Fastest team without an overthrow wins. Overthrow = 5-second penalty.</li>
-      </ul>
-      <div class="callout">Reinforces the crow hop on every throw and teaches the relay rhythm in a race format.</div>
-    </div>
-  </div>
-
-  <div class="drill-card">
-    <div class="drill-header" onclick="toggle(this)">
-      <div class="drill-num">3</div>
-      <div class="drill-title-block">
-        <div class="drill-title">Ground Ball King</div>
-        <div class="drill-meta">Infield - Competitive - 10 min</div>
-      </div>
-      <span class="drill-tag tag-game">Game</span>
-    </div>
-    <div class="drill-body">
-      <ul class="steps">
-        <li data-n="1">Line up 4-5 players at SS/3B/2B positions</li>
-        <li data-n="2">Coach hits hard grounders, one at a time</li>
-        <li data-n="3">Clean field + accurate throw to 1B = stay in. Boot or wild throw = sit.</li>
-        <li data-n="4">Last player standing wins. Keep it moving fast.</li>
-      </ul>
-      <div class="callout">Pure adrenaline. Kids will do anything to stay in. Teaches pressure fielding.</div>
-    </div>
-  </div>
-
-  <div class="drill-card">
-    <div class="drill-header" onclick="toggle(this)">
-      <div class="drill-num">4</div>
-      <div class="drill-title-block">
-        <div class="drill-title">21 Outs (Mini Scrimmage)</div>
-        <div class="drill-meta">Full field - Situational - 20 min</div>
-      </div>
-      <span class="drill-tag tag-game">Game</span>
-    </div>
-    <div class="drill-body">
-      <p>Offense vs defense. Coach pitches. Defense tries to get 21 outs before offense scores 5 runs. Let it play - debrief after.</p>
-      <div class="callout blue">Best used in week 2+ once cuts and throws are in muscle memory.</div>
-    </div>
-  </div>
-</div>
-
 </main>
-
 <script>
-function show(id, btn) {
-  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  btn.classList.add('active');
+const players = [
+  { name:"Blamer", initial:"B", positions:["P","1B"], models:[
+    { name:"Bryce Harper", team:"PHI", badge:"Hitting", focus:"Strong forward stride, inside hands, full extension through contact.", videos:[
+      { id:"08y0KFL8Ny8", title:"Bryce Harper — Best Moments 2024 (MLB Official)", watch:"Watch his <strong>front stride land closed and firm</strong> — he doesn't drift. Hands stay inside and explode through." },
+      { id:"Ag8SZsZnb8Q", title:"Bryce Harper — Slow Motion Swing Mechanics", watch:"In slow-mo, see how his <strong>hips fire before his hands</strong>. That sequence is where the power comes from." },
+      { id:"uMYPaav3ykY", title:"Bryce Harper — Top Plays 2024", watch:"Notice he keeps his <strong>head down and still</strong> at contact on every swing — even the big ones." } ] },
+    { name:"Jacob deGrom", team:"TEX", badge:"Pitching", focus:"Hip-to-shoulder separation, arm path, and explosive release point.", videos:[
+      { id:"OO0MSquUc-g", title:"Jacob deGrom — Slow Motion Mechanics (Multiple Angles)", watch:"Watch his <strong>front hip open while the throwing arm stays back</strong> — that separation is the engine of the throw." },
+      { id:"jOrC3tmuknE", title:"deGrom — Slow Motion (3rd Base View)", watch:"See his <strong>balance over the rubber</strong> before he goes. Controlled, never rushed." },
+      { id:"Ok8XiAhuk5Q", title:"deGrom — Mechanics & Pitch Grips", watch:"Look at his <strong>same arm slot every pitch</strong>. Hitters can't tell what's coming." } ] } ] },
+  { name:"Poto", initial:"P", positions:["1B","C","P"], models:[
+    { name:"Pete Alonso", team:"NYM", badge:"Hitting", focus:"Heavy stride, hands stay inside, then drives through the entire contact zone.", videos:[
+      { id:"G-UATzvyUmE", title:"Pete Alonso — Best Of 2024 (MLB Official)", watch:"Watch how he <strong>drives through the ball</strong>, not at it. His bat stays in the zone a long time." },
+      { id:"tv2L1liS-aU", title:"Pete Alonso — 2024 Highlights", watch:"See his <strong>balance</strong> — big guy, but never off-balance. Power comes from the ground up." },
+      { id:"slGiw10_bgo", title:"Alonso — Opposite Field 200th HR", watch:"Watch him <strong>let the ball travel</strong> and go the other way. He doesn't try to pull everything." } ] },
+    { name:"Freddie Freeman", team:"LAD", badge:"1B Defense", focus:"Footwork on picks, how he stretches for throws, scooping bad throws in the dirt.", videos:[
+      { id:"VBfHzH15TW0", title:"Freddie Freeman — Defensive Highlights", watch:"Watch his <strong>feet find the bag without looking</strong>. He knows where first base is by feel." },
+      { id:"cU6vZKCv5K0", title:"Freeman — Great Plays 2024", watch:"See how he <strong>scoops low throws</strong> — glove starts low and comes up, never stabs down." },
+      { id:"FUxiZ541JoU", title:"Freeman — Fielding Drills (Pregame)", watch:"Look at his <strong>ready position</strong> before every pitch — athletic, on the balls of his feet." } ] } ] },
+  { name:"Arlaskus", initial:"A", positions:["INF","OF"], models:[
+    { name:"Juan Soto", team:"NYM", badge:"Hitting", focus:"Patience, loads as the pitcher's hand comes back, laser focus all the way to contact.", videos:[
+      { id:"wYkjFnWRwFU", title:"Juan Soto — 2024 Highlights", watch:"Watch his <strong>patience</strong> — he never swings at a bad pitch. The shuffle is him telling the ump it was a ball." },
+      { id:"oindnmhPWRE", title:"Soto — August 2024 (10 HR)", watch:"See how he <strong>loads as the pitcher releases</strong> — perfectly on time, every time." },
+      { id:"naOi8cl5p5g", title:"Two-Strike Approach (model for any hitter)", watch:"With two strikes, great hitters <strong>shorten up and just put it in play</strong>. Watch the adjustment." } ] },
+    { name:"Trea Turner", team:"PHI", badge:"All-Around", focus:"Watch him hit AND field — an elite athlete to study for all-around play.", videos:[
+      { id:"xqmXWkhSaZI", title:"Trea Turner — Top Plays 2024", watch:"Watch him do <strong>everything well</strong> — hit, run, field. That's the all-around player to become." },
+      { id:"34DQSW0DIS4", title:"Turner — Defensive Plays 2024", watch:"See his <strong>quick release</strong> — he gets rid of the ball fast and accurate." },
+      { id:"QazUduLuirg", title:"Turner — July 2024 Highlights", watch:"Notice his <strong>speed on the bases</strong> — he turns singles into doubles by running hard." } ] } ] },
+  { name:"Triant", initial:"T", positions:["P","INF"], models:[
+    { name:"Pete Alonso", team:"NYM", badge:"Hitting", focus:"Heavy stride, hands inside, drives through contact — great for a power hitter.", videos:[
+      { id:"G-UATzvyUmE", title:"Pete Alonso — Best Of 2024 (MLB Official)", watch:"Watch how he <strong>drives through the ball</strong>. His bat stays in the zone a long time." },
+      { id:"tv2L1liS-aU", title:"Pete Alonso — 2024 Highlights", watch:"See his <strong>balance</strong> — big swing, never off-balance. Power from the ground up." },
+      { id:"ZF3nP_ivdEU", title:"Alonso — Midseason 2024 Highlights", watch:"Notice his <strong>hands stay back</strong> until the last moment, then explode." } ] },
+    { name:"Elly De La Cruz", team:"CIN", badge:"INF Defense", focus:"Range, how he charges and throws on the run, and raw athleticism at the position.", videos:[
+      { id:"_70N6C6J2mA", title:"Elly De La Cruz — 2024 Defensive Highlights", watch:"Watch his <strong>range</strong> — he gets to balls most infielders can't. First step is explosive." },
+      { id:"YqmWnTGlWtQ", title:"De La Cruz — Defensive 2024", watch:"See how he <strong>throws on the run</strong> — strong arm, but the footwork sets it up." },
+      { id:"x5TMlZJy_3w", title:"De La Cruz — Does It All (4/28)", watch:"Watch him <strong>charge slow rollers</strong> and throw across his body — advanced, but study the feet." } ] } ] },
+  { name:"Pizzacannela-Murphy", initial:"PM", positions:["OF"], models:[
+    { name:"Austin Riley", team:"ATL", badge:"Hitting", focus:"Big load, patient eyes, crushes with hip-led rotation — stays back on off-speed.", videos:[
+      { id:"TqN64JLUtXg", title:"Austin Riley — 2024 Highlights", watch:"Watch his <strong>big load and hip turn</strong> — the power comes from his lower half rotating hard." },
+      { id:"Q7e6Ad9zQeo", title:"Austin Riley — WOW", watch:"See how he <strong>stays back on off-speed</strong> — doesn't lunge, lets the ball come to him." },
+      { id:"naOi8cl5p5g", title:"Two-Strike Approach (model for any hitter)", watch:"Watch how great hitters <strong>battle with two strikes</strong> — shorten up, fight off tough pitches." } ] },
+    { name:"Cody Bellinger", team:"NYY", badge:"OF Defense", focus:"Route running, communication with other outfielders, arm accuracy on throws.", videos:[
+      { id:"My_firCB7jU", title:"Cody Bellinger — Full 2024 Highlights", watch:"Watch his <strong>routes to the ball</strong> — he takes a direct line, never drifts or circles." },
+      { id:"w9pwnguT7Tc", title:"Bellinger — Top Plays", watch:"See his <strong>arm accuracy</strong> — he hits the cutoff man and throws to the right base." },
+      { id:"ck06j1zKfxc", title:"Top OF Fielding (Bellinger & others)", watch:"Notice how outfielders <strong>communicate</strong> — someone calls every ball loud so they don't collide." } ] } ] },
+  { name:"Presutti", initial:"PR", positions:["P"], models:[
+    { name:"Rafael Devers", team:"BOS", badge:"Hitting", focus:"Simple load, forward momentum, bat stays in the hitting zone longer than most.", videos:[
+      { id:"7EGFDYzRjos", title:"Rafael Devers — 2024 Highlights", watch:"Watch how <strong>simple his load is</strong> — no wasted movement, just a small step and go." },
+      { id:"5hu6uqpJiOI", title:"Devers — All 28 Home Runs 2024", watch:"See his <strong>bat stay in the zone</strong> — that's why he barrels so many balls." },
+      { id:"naOi8cl5p5g", title:"Two-Strike Approach (model for any hitter)", watch:"Watch the <strong>two-strike adjustment</strong> — shorten up and just make contact." } ] },
+    { name:"Shane Bieber", team:"CLE", badge:"Pitching", focus:"Mechanics, arm slot consistency, balance point, and how he holds runners.", videos:[
+      { id:"D9u8-lVbOTY", title:"Shane Bieber — Mechanics Breakdown", watch:"Watch his <strong>balance point</strong> at the top of the leg lift — totally controlled before he goes." },
+      { id:"t3r7Oo02J-c", title:"Bieber — Pitching Mechanics", watch:"See his <strong>arm slot stay the same</strong> on every pitch. Consistency = command." },
+      { id:"LVzSutluQi0", title:"How Bieber Tunnels Pitches", watch:"Watch how his pitches <strong>look the same out of the hand</strong>, then break differently." } ] } ] },
+  { name:"Brennan", initial:"BR", positions:["RF","OF"], models:[
+    { name:"Corey Seager", team:"TEX", badge:"Hitting", focus:"Long stride, inside path, pure extension and a beautiful follow-through.", videos:[
+      { id:"M2EoMU_8ArY", title:"Corey Seager — Best Moments 2024 (MLB Official)", watch:"Watch his <strong>smooth, long swing</strong> — he extends fully through the ball. No muscling it." },
+      { id:"k3UaH7i63UE", title:"Seager — First HR of 2024", watch:"See his <strong>inside path to the ball</strong> — the bat comes through tight, not looping around." },
+      { id:"naOi8cl5p5g", title:"Two-Strike Approach (model for any hitter)", watch:"Watch how to <strong>battle with two strikes</strong> and still put a good swing on it." } ] },
+    { name:"Nick Castellanos", team:"PHI", badge:"RF Defense", focus:"Jumps on fly balls, arm strength on throws to third, corner OF positioning.", videos:[
+      { id:"S8CDLcRtZcQ", title:"Nick Castellanos — Defensive Highlights 2024", watch:"Watch his <strong>first step on fly balls</strong> — he reads it off the bat and goes immediately." },
+      { id:"mPOB-y8zvMY", title:"Castellanos — 2024 Highlights", watch:"See his <strong>arm strength</strong> on throws to third — corner outfielders need a strong, accurate arm." },
+      { id:"ck06j1zKfxc", title:"Top OF Fielding", watch:"Notice <strong>corner outfield positioning</strong> — where they set up depending on the hitter." } ] } ] },
+  { name:"Alioto", initial:"AL", positions:["C","3B","P"], models:[
+    { name:"Yordan Alvarez", team:"HOU", badge:"Hitting", focus:"Massive load, step timing, head stays completely down, drives through the ball.", videos:[
+      { id:"vNhZ-cPcZvM", title:"Yordan Alvarez — Best Moments 2024 (MLB Official)", watch:"Watch his <strong>head stay down through contact</strong> — it never flies out. That's the whole secret." },
+      { id:"vtLeu7WkgxA", title:"Alvarez — All 35 Home Runs 2024", watch:"See his <strong>step timing</strong> — the front foot lands at the same moment every swing." },
+      { id:"AoXklnKvoM4", title:"Alvarez — Batting Stance Evolution", watch:"Watch how his <strong>load stays smooth</strong> and unhurried even though it's big." } ] },
+    { name:"J.T. Realmuto", team:"PHI", badge:"Catching", focus:"Blocking technique, how he calls pitches, pop-time throws to second.", videos:[
+      { id:"mpwoUP_niAk", title:"J.T. Realmuto — 2024 Highlights", watch:"Watch his <strong>quick release</strong> to second base — the fastest pop time in baseball." },
+      { id:"tKd3V-xMQDI", title:"Realmuto — Throwing Highlights", watch:"See his <strong>footwork on the throw</strong> — catch, transfer, and throw is one smooth motion." },
+      { id:"Tx-ycV-T1fA", title:"Realmuto — Catching Drills", watch:"Watch his <strong>blocking stance</strong> — chest over the ball, knees down, ball stays in front." } ] } ] },
+  { name:"Rikkola", initial:"RK", positions:["SS","P"], models:[
+    { name:"Freddie Freeman", team:"LAD", badge:"Hitting", focus:"Slow relaxed load, then explosive hip turn — eyes locked through contact.", videos:[
+      { id:"cU6vZKCv5K0", title:"Freddie Freeman — Great Plays 2024", watch:"Watch his <strong>relaxed load</strong> — he looks calm, then the hips fire fast. Smooth is fast." },
+      { id:"291-vq6kAfI", title:"Freeman — 2022 Highlights", watch:"See his <strong>eyes stay locked on contact</strong> — head never moves off the ball." },
+      { id:"naOi8cl5p5g", title:"Two-Strike Approach (model for any hitter)", watch:"Watch the <strong>two-strike battle</strong> — Freeman is one of the best at fighting off tough pitches." } ] },
+    { name:"Carlos Correa", team:"MIN", badge:"SS Defense", focus:"Setup at SS, how he attacks ground balls, arm strength and accuracy.", videos:[
+      { id:"P1BOCNrosYo", title:"Carlos Correa — Defensive Plays 2024", watch:"Watch his <strong>setup before the pitch</strong> — low, balanced, ready to move either way." },
+      { id:"8oVHOjQ1pJU", title:"Correa — Defensive Highlights", watch:"See how he <strong>attacks the ground ball</strong> — he comes through it, doesn't wait back." },
+      { id:"0e8SlTxxAIs", title:"Correa — Best Defensive Plays", watch:"Notice his <strong>arm accuracy</strong> — strong, but always on target to first." } ] } ] },
+  { name:"Young", initial:"Y", positions:["LF","OF"], models:[
+    { name:"Juan Soto", team:"NYM", badge:"Hitting", focus:"Incredible patience, loads as pitcher's hand comes back, never chases.", videos:[
+      { id:"wYkjFnWRwFU", title:"Juan Soto — 2024 Highlights", watch:"Watch his <strong>patience</strong> — he only swings at strikes. Never chases out of the zone." },
+      { id:"oindnmhPWRE", title:"Soto — August 2024 (10 HR)", watch:"See how he <strong>loads on time</strong> with the pitcher's hand. Perfect rhythm." },
+      { id:"naOi8cl5p5g", title:"Two-Strike Approach (model for any hitter)", watch:"Watch how the best hitters <strong>protect the plate</strong> with two strikes." } ] },
+    { name:"Kyle Schwarber", team:"PHI", badge:"LF Defense", focus:"Routes in left, how he plays balls off the wall, communication with CF.", videos:[
+      { id:"DyfHgml13yA", title:"Kyle Schwarber — 2024 Highlights", watch:"Watch his <strong>routes in left field</strong> — he takes the angle to cut the ball off." },
+      { id:"exA2eFMV3tU", title:"Schwarber — Best Outfield Assists", watch:"See his <strong>arm</strong> — he throws out runners by hitting the cutoff man on a line." },
+      { id:"ck06j1zKfxc", title:"Top OF Fielding & Communication", watch:"Watch how the LF and CF <strong>communicate</strong> on every ball in the gap." } ] } ] },
+  { name:"Verdauger", initial:"V", positions:["CF","OF"], models:[
+    { name:"Mike Trout", team:"LAA", badge:"Hitting", focus:"Elite hip rotation, head down at contact, powerful stride directly at pitcher.", videos:[
+      { id:"EzXA1UdTA80", title:"Mike Trout — 2024 Highlights", watch:"Watch his <strong>stride go straight at the pitcher</strong> — never steps in the bucket. Stays balanced." },
+      { id:"kMNkPjrPTHc", title:"Trout — All 2024 Home Runs", watch:"See his <strong>head stay down at contact</strong> on every swing — the mark of a great hitter." },
+      { id:"naOi8cl5p5g", title:"Two-Strike Approach (model for any hitter)", watch:"Watch how to <strong>adjust with two strikes</strong> and still drive the ball." } ] },
+    { name:"Byron Buxton", team:"MIN", badge:"CF Defense", focus:"Reads off the bat, route efficiency, and how he catches balls on the run.", videos:[
+      { id:"8U2nZGzcPj8", title:"Byron Buxton — 2019 Defensive Reel", watch:"Watch his <strong>first step and route</strong> — he reads the ball instantly and takes the shortest path." },
+      { id:"bvOBzVhI3Lg", title:"Buxton — Few OF Make This Play", watch:"See how he <strong>catches on the run</strong> — never slows down, glides to the ball." },
+      { id:"HehKDW8TE_Y", title:"Buxton — #1 Defensive CF (Statcast)", watch:"Notice his <strong>closing speed</strong> — he covers ground most CFs can't. Study the jump." } ] } ] },
+  { name:"Marenghi", initial:"M", positions:["C","LF"], models:[
+    { name:"Paul Goldschmidt", team:"STL", badge:"Hitting", focus:"Step-into-load timing, clean inside-out swing path, keeps hands back deep.", videos:[
+      { id:"41ljcnH52XQ", title:"Paul Goldschmidt — 2024 Highlights", watch:"Watch his <strong>hands stay back deep</strong> — he lets the ball travel and goes the other way." },
+      { id:"LmLd4jctvYg", title:"Goldschmidt — Best Of 2024", watch:"See his <strong>inside-out path</strong> — he stays inside the ball and drives it to right field." },
+      { id:"naOi8cl5p5g", title:"Two-Strike Approach (model for any hitter)", watch:"Watch the <strong>two-strike approach</strong> — shorten up, protect, put it in play." } ] },
+    { name:"J.T. Realmuto", team:"PHI", badge:"Catching", focus:"Pop time on throws to 2B, framing technique, and how he blocks balls in the dirt.", videos:[
+      { id:"mpwoUP_niAk", title:"J.T. Realmuto — 2024 Highlights", watch:"Watch his <strong>pop time to second</strong> — quickest release in baseball. Catch and throw is one motion." },
+      { id:"tKd3V-xMQDI", title:"Realmuto — Throwing Highlights", watch:"See the <strong>footwork</strong> — his feet do the work, the arm just finishes it." },
+      { id:"Tx-ycV-T1fA", title:"Realmuto — Catching Drills", watch:"Watch his <strong>blocking</strong> — chest over the ball, keeps everything in front of him." } ] } ] },
+  { name:"Ancillo", initial:"AN", positions:["3B","P"], models:[
+    { name:"Nolan Arenado", team:"STL", badge:"Hitting", focus:"Quick load, weight forward, stays on the ball longer than anyone — born for 3B.", videos:[
+      { id:"NjZtO_6in5E", title:"Nolan Arenado — 2024 Highlights", watch:"Watch his <strong>quick, compact load</strong> — no wasted motion, weight stays forward and ready." },
+      { id:"PnkSMWiwvZE", title:"Arenado — All 2024 Home Runs", watch:"See how he <strong>stays on the ball</strong> — drives it the other way as well as anyone." },
+      { id:"naOi8cl5p5g", title:"Two-Strike Approach (model for any hitter)", watch:"Watch the <strong>two-strike battle</strong> — make the pitcher work." } ] },
+    { name:"Nolan Arenado", team:"STL", badge:"3B Defense", focus:"Backhand stop, how he charges slow rollers, and his quick release to first.", videos:[
+      { id:"HuztCw2-siY", title:"Arenado — Career Highlights (10x Gold Glove)", watch:"Watch his <strong>backhand stop</strong> down the line — then the throw across his body. Best 3B ever." },
+      { id:"U27eFVV525k", title:"Arenado — Top Highlights (field + plate)", watch:"See how he <strong>charges slow rollers</strong> and throws on the run. Bare-hands it when he has to." },
+      { id:"V-useoF5pXw", title:"Arenado — 2024 Defensive Plays", watch:"Notice his <strong>quick release</strong> — gets rid of it instantly with a strong, accurate arm." } ] } ] },
+  { name:"Ross", initial:"RO", positions:["CF","2B"], models:[
+    { name:"Ronald Acuña Jr.", team:"ATL", badge:"Hitting", focus:"Athletic load, early eye tracking, explosive hip extension through the zone.", videos:[
+      { id:"jVmNSel5MgA", title:"Ronald Acuña Jr. — 2024 Highlights", watch:"Watch his <strong>explosive hips</strong> — he generates huge power from a quick, athletic turn." },
+      { id:"i6ohBsunaT4", title:"Acuña — Defensive Highlights", watch:"See his <strong>all-around athleticism</strong> — arm, range, speed. The total package to study." },
+      { id:"naOi8cl5p5g", title:"Two-Strike Approach (model for any hitter)", watch:"Watch how to <strong>shorten up with two strikes</strong> and still do damage." } ] },
+    { name:"Mike Trout", team:"LAA", badge:"CF Defense", focus:"First step off the crack of the bat, route efficiency, how he sets before throwing.", videos:[
+      { id:"50gwODCvhgg", title:"Mike Trout — 2024 Defensive Highlights", watch:"Watch his <strong>first step</strong> off the bat — he reads it instantly and takes a direct route." },
+      { id:"62I5VEsZ848", title:"Trout — Defensive Highlights", watch:"See how he <strong>sets his feet before throwing</strong> — gets behind the ball, then fires." },
+      { id:"ck06j1zKfxc", title:"Top OF Fielding", watch:"Notice the <strong>route efficiency</strong> — no wasted steps, straight to where the ball lands." } ] } ] },
+  { name:"Caddigan", initial:"C", positions:["2B","SS"], models:[
+    { name:"Mookie Betts", team:"LAD", badge:"Hitting", focus:"Quick hands, stays inside the ball, head absolutely still at contact.", videos:[
+      { id:"JetzRvgi6K8", title:"Mookie Betts — Best Moments 2024 (MLB Official)", watch:"Watch his <strong>quick hands</strong> — small frame, but the bat is lightning fast through the zone." },
+      { id:"rVHJCYtHkz8", title:"Mookie Betts — 2024 Highlights", watch:"See his <strong>head stay dead still</strong> at contact — never moves. That's how he barrels everything." },
+      { id:"naOi8cl5p5g", title:"Two-Strike Approach (model for any hitter)", watch:"Watch the <strong>two-strike approach</strong> — shorten up, stay quick, put it in play." } ] },
+    { name:"Jose Altuve", team:"HOU", badge:"2B Defense", focus:"Footwork turning double plays, soft hands, accurate arm angle on throws.", videos:[
+      { id:"L61_0f_5ocQ", title:"Jose Altuve — Defensive Plays 2024", watch:"Watch his <strong>footwork around the bag</strong> on double plays — quick feet, never stops moving." },
+      { id:"lnthRiBOOGg", title:"Altuve — Defensive Highlights", watch:"See his <strong>soft hands</strong> — he catches and transfers in one smooth motion, no bobble." },
+      { id:"KAEYDsvKOuQ", title:"Altuve — Defensive Reel", watch:"Notice his <strong>arm angle</strong> — he changes it depending on where he fields it. Always accurate." } ] } ] },
+  { name:"Paulson", initial:"PA", positions:["SS","2B"], models:[
+    { name:"Trea Turner", team:"PHI", badge:"Hitting", focus:"Quick stride, compact load, weight shifts forward smoothly then unloads.", videos:[
+      { id:"xqmXWkhSaZI", title:"Trea Turner — Top Plays 2024", watch:"Watch his <strong>compact, quick load</strong> — nothing big, just efficient and on time." },
+      { id:"QazUduLuirg", title:"Turner — July 2024 Highlights", watch:"See how his <strong>weight shifts forward smoothly</strong>, then he unloads. No lunging." },
+      { id:"naOi8cl5p5g", title:"Two-Strike Approach (model for any hitter)", watch:"Watch the <strong>two-strike adjustment</strong> — get the bat to the ball." } ] },
+    { name:"Trea Turner", team:"PHI", badge:"SS Defense", focus:"Footwork on grounders, throwing motion, and first-step quickness at SS.", videos:[
+      { id:"34DQSW0DIS4", title:"Trea Turner — Defensive Plays 2024", watch:"Watch his <strong>first-step quickness</strong> — he's moving the instant the ball is hit." },
+      { id:"FlwrIdTPzLw", title:"Turner — 2023 Defensive Highlights", watch:"See his <strong>footwork on grounders</strong> — he fields through the ball, feet always moving." },
+      { id:"hdZCHgVP3MM", title:"How Turner Became Elite at SS", watch:"Watch the <strong>quick release</strong> and clean throwing motion. Fundamentals win." } ] } ] }
+];
+
+const iqData = [
+  { key:"hitting", label:"Hitting", title:"Hitting IQ — The Details", sub:"Read this no matter what position you play", items:[
+    "<strong>Head down, eyes on contact.</strong> The #1 youth mistake is pulling your head out to see where it went. Keep your chin near your front shoulder and watch the bat hit the ball.",
+    "<strong>Load on time with the pitcher.</strong> As the pitcher's hand comes back, you load. As the hand comes forward, you start your swing. Late load = late swing.",
+    "<strong>Stay inside the ball.</strong> Bring your hands tight to your body through the zone, don't cast them out. This keeps the bat in the zone longer.",
+    "<strong>Hips fire first, then hands.</strong> Power comes from rotating your hips, not muscling with your arms. The hips pull the hands through.",
+    "<strong>Stride direction.</strong> Step straight at the pitcher, not toward the dugout ('stepping in the bucket'). That keeps your power going to the ball.",
+    "<strong>Two-strike approach.</strong> Choke up slightly, shorten your swing, and just put the ball in play. Battle — foul off the tough ones.",
+    "<strong>Know the count.</strong> 2-0 or 3-1? Look for a fastball to drive. 0-2? Protect the plate. Smart hitters hunt their pitch in hitter's counts." ],
+    tip:"The best hitters fail 7 out of 10 times. Don't get down after an out — reset, breathe, and trust your swing next time." },
+  { key:"infield", label:"Infield", title:"Infield IQ", sub:"SS · 2B · 3B · 1B", items:[
+    "<strong>Ready position every pitch.</strong> Feet wide, knees bent, weight on the balls of your feet, glove down. Be moving as the pitch crosses the plate (creep step).",
+    "<strong>Charge the ball.</strong> Don't wait back and let it play you. Come through the ground ball so your momentum carries toward your throw.",
+    "<strong>Glove to the ground first.</strong> Start low and come up. Easier to come up on a ball than to stab down at the last second.",
+    "<strong>Know the play before the pitch.</strong> How many outs? Where are the runners? Where am I going with the ball? Decide BEFORE it's hit.",
+    "<strong>Use the crow hop.</strong> Field, then hop-step-throw. The two shuffles load your body for an accurate, strong throw.",
+    "<strong>1B — give a target, find the bag by feel.</strong> Stretch toward the throw, scoop low ones with the glove coming up.",
+    "<strong>Double play footwork (2B/SS).</strong> Catch, touch the bag, clear your feet, throw. Quick feet beat a quick arm." ],
+    tip:"Talk on defense. Call out the outs, where the play is, who's covering. A loud infield is a smart infield." },
+  { key:"outfield", label:"Outfield", title:"Outfield IQ", sub:"LF · CF · RF", items:[
+    "<strong>First step off the bat.</strong> Read the ball immediately. The first step is the most important — get a good jump and take a direct route.",
+    "<strong>Don't backpedal.</strong> On balls over your head, turn and run, don't shuffle backward. You're faster and safer running.",
+    "<strong>Catch the ball moving forward when you can.</strong> It sets up your throw and you're not flat-footed.",
+    "<strong>Hit the cutoff man.</strong> Don't try to throw all the way to the base on the fly. Throw on a line to the cutoff — he'll relay it.",
+    "<strong>Communication.</strong> Every ball in the gap, someone calls 'Mine!' loud and the other backs off. Never collide.",
+    "<strong>Know the wind and sun.</strong> Before the game, check the wind and where the sun is so a fly ball doesn't surprise you.",
+    "<strong>Back up bases and fielders.</strong> The outfield is never standing still — back up throws and infielders on every play." ],
+    tip:"Outfielders look bored until the one play that decides the game. Stay locked in every pitch — your moment is coming." },
+  { key:"catching", label:"Catcher", title:"Catcher IQ", sub:"The quarterback of the defense", items:[
+    "<strong>Give a good target.</strong> Hold the glove steady where you want the pitch. Protect your throwing hand behind your back or the glove.",
+    "<strong>Block, don't catch, balls in the dirt.</strong> Drop to both knees, chest over the ball, chin down, glove fills the gap. Be a wall.",
+    "<strong>Quick release on steals.</strong> Catch, grip across the seams, throw. 'Catch it, grip it, step and throw' — fast and accurate beats a cannon.",
+    "<strong>Be loud.</strong> Call out the play, the outs, where to throw. You see the whole field — organize the defense.",
+    "<strong>Frame the strike zone.</strong> Receive borderline pitches softly and hold them — help the pitcher get the call.",
+    "<strong>Run the bunt play.</strong> Spring out, call who gets it, look the lead runner back, take the sure out.",
+    "<strong>Pop-ups: rip the mask off and throw it AWAY from where you're going.</strong> Foul pops curve back toward the infield." ],
+    tip:"The catcher sets the tone. Be the loudest, most positive leader on the field and the whole team plays better." },
+  { key:"pitching", label:"Pitcher", title:"Pitching IQ", sub:"Command over velocity", items:[
+    "<strong>Balance point.</strong> At the top of your leg lift, be controlled and balanced — don't rush. Everything good starts from balance.",
+    "<strong>Same arm slot every pitch.</strong> If your arm comes from the same place every time, hitters can't tell what's coming.",
+    "<strong>Hip-to-shoulder separation.</strong> Let your front hip open while your throwing arm stays back. That separation creates velocity.",
+    "<strong>Throw strikes — make them hit it.</strong> At 10U, walks kill you. Trust your defense. Pound the strike zone.",
+    "<strong>Hold runners.</strong> Vary your timing, check the runner, use a slide step. Don't give a free read.",
+    "<strong>Field your position.</strong> After you pitch, you're an infielder. Be ready for comebackers and cover first on grounders to the right side.",
+    "<strong>Stay calm.</strong> Walked a guy? Take a breath, step off, reset. The next pitch is all that matters." ],
+    tip:"A pitcher who throws strikes and fields his position is worth more than one who throws hard and walks the park." },
+  { key:"baserunning", label:"Baserunning", title:"Baserunning IQ", sub:"Free bases win games", items:[
+    "<strong>Know the situation.</strong> Outs, score, where the ball is. A smart baserunner is always thinking one base ahead.",
+    "<strong>Run hard out of the box every time.</strong> Bust it to first on everything — you never know when they'll bobble it.",
+    "<strong>Round the bag aggressively on hits.</strong> Hit the inside corner of the base and look to take the extra base.",
+    "<strong>Pick up the coach.</strong> On extra-base hits, find your base coach — he tells you to hold or go. Don't watch the ball.",
+    "<strong>Tag up on deep fly balls.</strong> Fewer than 2 outs and a deep ball? Tag the base and advance after the catch.",
+    "<strong>Slide feet first, figure-4.</strong> Make a '4' with your legs, hands up, slide through the bag on close plays.",
+    "<strong>Read the ball in the dirt.</strong> On a passed ball or wild pitch, be ready to take the next base if it gets away." ],
+    tip:"You don't have to be the fastest to be a great baserunner — you have to be the smartest. Always know where the ball is." }
+];
+
+// Player dropdown + pages
+const dd = document.getElementById('playerDropdown');
+const pp = document.getElementById('playerPages');
+players.forEach((p, i) => {
+  const link = document.createElement('div');
+  link.className = 'dropdown-link';
+  link.onclick = () => { showPage('player-' + i); closeAll(); };
+  link.innerHTML = `${p.name}<span class="pos">${p.positions.join(' · ')}</span>`;
+  dd.appendChild(link);
+
+  const page = document.createElement('div');
+  page.className = 'page';
+  page.id = 'page-player-' + i;
+  let modelsHTML = '';
+  p.models.forEach(m => {
+    let vids = '';
+    m.videos.forEach(v => {
+      vids += `<div class="video-card"><div class="video-embed"><iframe src="https://www.youtube.com/embed/${v.id}" title="${v.title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div><div class="video-meta"><div class="video-title">${v.title}</div><div class="watch-for">👀 <strong>What to look for:</strong> ${v.watch}</div></div></div>`;
+    });
+    modelsHTML += `<div class="model-block"><div class="model-head"><span class="badge">${m.badge}</span><h3>${m.name} <span style="color:#666;font-size:15px;">(${m.team})</span></h3></div><div class="model-focus">${m.focus}</div>${vids}</div>`;
+  });
+  page.innerHTML = `<div class="player-banner"><div class="player-jersey">${p.initial}</div><div class="info"><h2>${p.name}</h2><div class="positions">${p.positions.map(pos => `<span class="pos-chip">${pos}</span>`).join('')}</div></div></div><div class="eyebrow">Your 6 Videos · 3 Per Model</div>${modelsHTML}`;
+  pp.appendChild(page);
+});
+
+// Team film room
+const teamList = document.getElementById('teamList');
+const categories = { "Hitting":[], "Pitching":[], "Catching":[], "Infield Defense":[], "Outfield Defense":[], "All-Around":[] };
+const seen = new Set();
+const catMap = { "Hitting":"Hitting", "Pitching":"Pitching", "Catching":"Catching", "1B Defense":"Infield Defense", "SS Defense":"Infield Defense", "2B Defense":"Infield Defense", "3B Defense":"Infield Defense", "INF Defense":"Infield Defense", "OF Defense":"Outfield Defense", "CF Defense":"Outfield Defense", "LF Defense":"Outfield Defense", "RF Defense":"Outfield Defense", "All-Around":"All-Around" };
+players.forEach(p => p.models.forEach(m => {
+  const cat = catMap[m.badge] || "Hitting";
+  m.videos.forEach(v => { if (!seen.has(v.id)) { seen.add(v.id); categories[cat].push({ ...v }); } });
+}));
+Object.keys(categories).forEach(cat => {
+  if (!categories[cat].length) return;
+  const block = document.createElement('div');
+  block.className = 'team-cat';
+  let links = '';
+  categories[cat].forEach(v => {
+    links += `<a class="team-link" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener"><div class="tl-title">${v.title} <span class="arrow">↗</span></div><div class="tl-desc">👀 ${v.watch}</div></a>`;
+  });
+  block.innerHTML = `<h3>${cat}</h3>${links}`;
+  teamList.appendChild(block);
+});
+
+// Baseball IQ
+const iqTabs = document.getElementById('iqTabs');
+const iqContent = document.getElementById('iqContent');
+iqData.forEach((sec, i) => {
+  const tab = document.createElement('div');
+  tab.className = 'iq-tab' + (i === 0 ? ' active' : '');
+  tab.textContent = sec.label;
+  tab.onclick = () => showIQ(sec.key, tab);
+  iqTabs.appendChild(tab);
+  const section = document.createElement('div');
+  section.className = 'iq-section' + (i === 0 ? ' active' : '');
+  section.id = 'iq-' + sec.key;
+  section.innerHTML = `<div class="iq-card"><h3>${sec.title}</h3><div class="iq-sub">${sec.sub}</div><ul class="iq-list">${sec.items.map(it => `<li>${it}</li>`).join('')}</ul><div class="iq-tip">💡 <strong>Coach's note:</strong> ${sec.tip}</div></div>`;
+  iqContent.appendChild(section);
+});
+function showIQ(key, tab) {
+  document.querySelectorAll('.iq-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.iq-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('iq-' + key).classList.add('active');
+  tab.classList.add('active');
 }
-function toggle(header) {
-  const body = header.nextElementSibling;
-  body.classList.toggle('open');
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const el = document.getElementById('page-' + id);
+  if (el) el.classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  window.scrollTo(0, 0);
 }
+function toggleNav(id) {
+  const item = document.getElementById(id);
+  const open = item.classList.contains('open');
+  closeAll();
+  if (!open) item.classList.add('open');
+}
+function closeAll() { document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('open')); }
+document.addEventListener('click', e => { if (!e.target.closest('#mainNav')) closeAll(); });
 </script>
 </body>
 </html>
